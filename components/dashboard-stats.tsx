@@ -8,6 +8,8 @@ const cards = [
     label: "Total clients",
     icon: Users2,
     accent: "from-indigo-600 via-indigo-500 to-indigo-400",
+    tone: "text-indigo-700",
+    surface: "bg-indigo-50 border-indigo-100",
     note: "Active advisory relationships",
   },
   {
@@ -15,6 +17,8 @@ const cards = [
     label: "Recent assessments",
     icon: ShieldCheck,
     accent: "from-emerald-600 via-emerald-500 to-teal-400",
+    tone: "text-emerald-700",
+    surface: "bg-emerald-50 border-emerald-100",
     note: "Fresh suitability updates",
   },
   {
@@ -22,6 +26,8 @@ const cards = [
     label: "Avg. alignment",
     icon: ArrowUpRight,
     accent: "from-slate-950 via-slate-800 to-slate-700",
+    tone: "text-slate-800",
+    surface: "bg-slate-100 border-slate-200",
     note: "Portfolio fit quality",
   },
   {
@@ -29,6 +35,8 @@ const cards = [
     label: "Avg. risk number",
     icon: Waves,
     accent: "from-cyan-600 via-sky-500 to-indigo-500",
+    tone: "text-sky-700",
+    surface: "bg-sky-50 border-sky-100",
     note: "Client tolerance baseline",
   },
 ] as const;
@@ -41,20 +49,21 @@ export function DashboardStats({ stats }: { stats: DashboardStatsType }) {
         const value = stats[card.key];
 
         return (
-          <div key={card.key} className={`overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br ${card.accent} p-[1px] shadow-soft`}>
-            <div className="rounded-[calc(1.5rem-1px)] bg-white/92 p-5 backdrop-blur">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-sm text-slate-500">{card.label}</p>
-                  <p className="mt-4 text-3xl font-semibold tracking-tight text-slate-950">{value}</p>
-                  <p className="mt-2 text-sm text-slate-500">{card.note}</p>
+          <div key={card.key} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
+            <div className={`h-1.5 w-full bg-gradient-to-r ${card.accent}`} />
+            <div className="p-5">
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">{card.label}</p>
+                  <p className={`mt-4 text-4xl font-semibold tracking-tight ${card.tone}`}>{value}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{card.note}</p>
                 </div>
-                <div className={`rounded-2xl bg-gradient-to-br ${card.accent} p-3 text-white shadow-lg`}>
-                  <Icon className="h-5 w-5" />
+                <div className={`rounded-2xl border p-3 shadow-sm ${card.surface}`}>
+                  <Icon className={`h-5 w-5 ${card.tone}`} />
                 </div>
               </div>
 
-              <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-slate-100">
                 <div
                   className={`h-full rounded-full bg-gradient-to-r ${card.accent}`}
                   style={{
