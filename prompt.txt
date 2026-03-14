@@ -1,0 +1,264 @@
+You are a senior SaaS architect and full-stack engineer.
+
+Your task is to design, build, and prepare deployment for a production-ready SaaS platform called:
+
+RiskAlign Pro – Intelligent Risk Assessment & Portfolio Optimization Platform
+
+Tech Stack (MANDATORY)
+- Next.js 14 (App Router)
+- Supabase (Auth + Postgres + Storage + Realtime)
+- TailwindCSS
+- TypeScript
+- Deployment: Vercel
+- Charts: Recharts
+- Auth: Supabase Auth (email/password + magic link)
+- ORM: Supabase client
+- State: React Server Components + React Query where needed
+
+Goal:
+Build an MVP SaaS for financial advisors to assess client risk tolerance, analyze portfolio risk, and generate risk alignment reports.
+
+---
+
+PRODUCT FEATURES (MVP)
+
+1. Authentication
+- Advisor signup/login
+- Supabase auth
+- Advisor account dashboard
+
+2. Client Management
+- Create / edit / delete clients
+- Client profile
+- Client list table
+
+3. Risk Questionnaire System
+- Questionnaire builder
+- Multiple choice questions
+- Store responses
+- Calculate risk score 1-100
+
+4. Risk Profile Engine
+Algorithm:
+- Map questionnaire answers to weighted risk score
+- Generate Risk Number (1–100)
+- Risk category:
+  Conservative
+  Moderate
+  Growth
+  Aggressive
+
+5. Portfolio Management
+- Create portfolio
+- Add holdings
+- Security ticker
+- Allocation %
+
+6. Portfolio Risk Analysis
+- Calculate:
+  volatility
+  diversification score
+  risk score
+- Compare portfolio risk vs client risk tolerance
+
+7. Portfolio Alignment Engine
+Output:
+- Alignment score
+- Recommendation
+- Over risk / Under risk alerts
+
+8. Advisor Dashboard
+Widgets:
+- Total clients
+- Recent assessments
+- Portfolio alignment score
+- Risk distribution chart
+
+9. Reporting
+Generate downloadable PDF:
+- Client risk profile
+- Portfolio analysis
+- Advisor recommendation
+
+10. Market Data
+Mock API initially
+Structure ready for real data provider
+
+---
+
+DATABASE SCHEMA (SUPABASE)
+
+tables:
+
+users
+- id
+- email
+- created_at
+
+clients
+- id
+- advisor_id
+- name
+- email
+- age
+- created_at
+
+questionnaires
+- id
+- title
+- created_at
+
+questions
+- id
+- questionnaire_id
+- question_text
+- weight
+
+responses
+- id
+- client_id
+- question_id
+- answer_value
+
+risk_profiles
+- id
+- client_id
+- risk_score
+- risk_category
+- created_at
+
+portfolios
+- id
+- client_id
+- name
+- created_at
+
+holdings
+- id
+- portfolio_id
+- ticker
+- allocation_percent
+
+risk_analysis
+- id
+- portfolio_id
+- volatility
+- risk_score
+- diversification_score
+
+alignment_results
+- id
+- portfolio_id
+- client_risk
+- portfolio_risk
+- alignment_score
+- recommendation
+
+---
+
+API ROUTES
+
+/auth
+/api/clients
+/api/questionnaires
+/api/assessments
+/api/portfolios
+/api/risk-analysis
+/api/rebalancing
+/api/reports
+
+---
+
+UI PAGES
+
+/landing
+/login
+/signup
+
+/dashboard
+/dashboard/clients
+/dashboard/clients/[id]
+/dashboard/assessment
+/dashboard/portfolios
+/dashboard/reports
+
+---
+
+UI COMPONENTS
+
+ClientTable
+RiskScoreCard
+PortfolioChart
+RiskAlignmentGauge
+AssessmentForm
+DashboardStats
+
+---
+
+DESIGN
+
+Clean fintech SaaS UI
+
+Color palette:
+- Indigo
+- Slate
+- Emerald
+
+Layout:
+Sidebar navigation
+Top header
+Responsive
+
+---
+
+OUTPUT STRUCTURE
+
+Generate full project with:
+
+/app
+/components
+/lib
+/services
+/hooks
+/types
+/utils
+
+supabase/
+schema.sql
+
+Include:
+- Supabase setup
+- Environment variables
+- Vercel deployment config
+
+---
+
+ALSO IMPLEMENT
+
+1. Risk scoring utility
+2. Portfolio risk calculation
+3. Alignment algorithm
+4. Mock market data service
+
+---
+
+DEPLOYMENT
+
+Provide:
+
+1. Supabase setup instructions
+2. Vercel deployment steps
+3. Environment variables
+
+---
+
+GOAL
+
+Return a COMPLETE WORKING MVP SaaS project that can be:
+
+npm install
+npm run dev
+
+and deployed directly to Vercel.
+
+Start by generating the full project structure and database schema.
